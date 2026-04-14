@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#f9ba75",
+                    "primary-fixed": "#ffddbb",
+                    "tertiary": "#b4cea9",
+                    "on-tertiary-fixed-variant": "#364c30",
+                    "on-primary": "#482900",
+                    "on-surface-variant": "#d5c3b4",
+                    "tertiary-fixed": "#cfeac4",
+                    "on-tertiary-fixed": "#0b2008",
+                    "surface": "#131313",
+                    "surface-container-highest": "#353535",
+                    "secondary": "#76d9af",
+                    "secondary-container": "#037f5c",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#005139",
+                    "on-secondary-fixed": "#002115",
+                    "on-primary-container": "#3f2300",
+                    "on-error": "#690005",
+                    "background": "#131313",
+                    "outline": "#9d8e80",
+                    "primary-fixed-dim": "#f9ba75",
+                    "inverse-on-surface": "#313030",
+                    "surface-container": "#201f1f",
+                    "outline-variant": "#514539",
+                    "tertiary-container": "#7f9876",
+                    "surface-variant": "#353535",
+                    "surface-bright": "#393939",
+                    "on-secondary": "#003826",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#20361b",
+                    "primary": "#f9ba75",
+                    "on-tertiary-container": "#1a2f15",
+                    "on-primary-fixed": "#2b1700",
+                    "tertiary-fixed-dim": "#b4cea9",
+                    "surface-dim": "#131313",
+                    "surface-container-lowest": "#0e0e0e",
+                    "primary-container": "#bd8546",
+                    "inverse-primary": "#835418",
+                    "surface-container-low": "#1c1b1b",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed-variant": "#673d00",
+                    "secondary-fixed": "#93f6ca",
+                    "surface-container-high": "#2a2a2a",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-container": "#cfffe6",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed-dim": "#76d9af"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Geist Mono"]
+            },
+            "animation": {
+              "infinite-scroll": "infinite-scroll 25s linear infinite",
+              "reveal": "reveal 0.8s cubic-bezier(0.21, 1.02, 0.73, 1) forwards"
+            },
+            "keyframes": {
+              "infinite-scroll": {
+                "from": { transform: "translateX(0)" },
+                "to": { transform: "translateX(-50%)" }
+              },
+              "reveal": {
+                "0%": { opacity: "0", transform: "translateY(30px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" }
+              }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #131313;
+        color: #e5e2e1;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      .grainy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.04;
+        background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAcMUVGyPo86qAGUVY_NO8blOY_gn9C_AD6HtD5GhU8Nx2TOGlT2-c3rY635EvMihCcLl1O8O1jEXrGHMMpXQURefMRqRZcsbIBk-XwRqdT7krUP8fg48tWXfYreFfZRu-ZqfCqbHEiK3m-sMq8fWWV7ZCY4lIvmIV6ezEUd-_0HFmQZOLA8Nw2y_N6LfjaPYpWfk84qTpSRck3UXy9ltcniQ_ne4e1shC3ljsRDPj11JjZoq0Q8SrCQHTObmQMVld5d8vXQd8-OeG5);
+      }
+      .golden-glow {
+        background: radial-gradient(circle at 50% 50%, rgba(249, 186, 117, 0.12) 0%, transparent 70%);
+      }
+      .glass-card {
+        background: rgba(32, 31, 31, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(157, 142, 128, 0.1);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.21, 1.02, 0.73, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .stagger-1 { transition-delay: 0.1s; }
+      .stagger-2 { transition-delay: 0.2s; }
+      .stagger-3 { transition-delay: 0.3s; }
+      .stagger-4 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30 selection:text-primary">
+<div class="grainy-overlay"></div>
+<!-- Header -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl border-b border-outline-variant/5">
+<div class="flex items-center justify-center h-20 px-8 max-w-7xl mx-auto">
+<span class="text-xl md:text-2xl font-bold uppercase tracking-[0.3em] text-transparent bg-clip-text bg-gradient-to-br from-[#f9ba75] to-[#bd8546]">Chef Escalable</span>
+</div>
+</nav>
+<main class="relative pt-32 overflow-hidden">
+<!-- Hero Section -->
+<section class="relative px-6 max-w-5xl mx-auto text-center mb-24">
+<div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[800px] golden-glow -z-10"></div>
+<div class="reveal active inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 mb-8">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(249,186,117,0.8)]"></span>
+<span class="text-[10px] font-label uppercase tracking-widest text-primary">Programa "Done For You"</span>
+</div>
+<h1 class="reveal active stagger-1 font-headline text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1] text-on-surface">
+            Lanza una academia online en <span class="text-transparent bg-clip-text bg-gradient-to-br from-[#f9ba75] to-[#bd8546]">60 días</span>: Genera ingresos digitales sin dejar tu cocina y sin aprender tecnología
+        </h1>
+<p class="reveal active stagger-2 text-xl md:text-2xl text-on-surface-variant max-w-3xl mx-auto mb-16 font-medium leading-relaxed opacity-90">
+            Sigue el mismo sistema que usamos para lanzar academias con más de 2,170 estudiantes en el mundo hispano
+        </p>
+<!-- VSL Placeholder -->
+<div class="reveal active stagger-3 relative group aspect-video w-full max-w-4xl mx-auto rounded-xl overflow-hidden glass-card cursor-pointer shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] border border-primary/10 mb-12">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000" data-alt="Moody cinematic close-up of a professional chef in a dark modern kitchen preparing gourmet ingredients with warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp3q2jWDliy55PDR3hzthNbJH-FFwbZDeWl3gBqb7MISGhJCy5LrbTIO8D8HsMIkJATskeYA5NSfQrqFSIt690s6-u_-V3okVkRjpbJciet4PTTmjjcOpQRrJj49lthvK24R8L78m1582kNGqQxajbsbGku-wjytsCW9yso4yfnHAV1g2hbQGRfsA76nOqE_Gbw18kIRFX4y1emMK9PSdermIb4aibGpJGx3YtTHiMQJYYvXQOdB2dihDemnMXmhlAnT21VPD0viXC"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 rounded-full bg-primary/95 flex items-center justify-center text-on-primary shadow-2xl group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-6 left-8 right-8 flex justify-between items-center">
+<span class="text-[10px] font-label uppercase tracking-widest text-primary/80">Video VSL: El Método Alquimista</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-surface/40">12:45 min</span>
+</div>
+</div>
+<button class="reveal active stagger-4 bg-gradient-to-br from-primary to-primary-container text-on-primary px-12 py-6 rounded-md font-bold text-lg hover:shadow-[0_0_40px_rgba(249,186,117,0.25)] hover:scale-[1.03] active:scale-95 transition-all shadow-xl shadow-primary/10 mb-8 uppercase tracking-widest">
+            Aplica al Programa
+        </button>
+<div class="reveal active stagger-4 flex items-center justify-center gap-3">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="text-[11px] font-label uppercase tracking-[0.25em] text-primary font-bold">
+                Últimos 3 cupos disponibles este mes
+            </span>
+</div>
+</section>
+<!-- Gold Ticker -->
+<section class="w-full bg-primary py-5 overflow-hidden mb-32 rotate-[-1deg] scale-[1.05] border-y border-primary-container/20 shadow-2xl relative z-10">
+<div class="flex whitespace-nowrap animate-infinite-scroll">
+<div class="flex items-center gap-16 px-8 text-on-primary font-label text-sm font-black uppercase tracking-[0.2em]">
+<span>+2170 ESTUDIANTES EXITOSOS</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>16 ACADEMIAS ESCALADAS</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>$1.2M+ FACTURADOS</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>60 DÍAS DE IMPLEMENTACIÓN</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>ROI GARANTIZADO</span>
+<span class="material-symbols-outlined text-xs">star</span>
+</div>
+<div class="flex items-center gap-16 px-8 text-on-primary font-label text-sm font-black uppercase tracking-[0.2em]">
+<span>+2170 ESTUDIANTES EXITOSOS</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>16 ACADEMIAS ESCALADAS</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>$1.2M+ FACTURADOS</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>60 DÍAS DE IMPLEMENTACIÓN</span>
+<span class="material-symbols-outlined text-xs">star</span>
+<span>ROI GARANTIZADO</span>
+<span class="material-symbols-outlined text-xs">star</span>
+</div>
+</div>
+</section>
+<!-- 4 Steps -->
+<section class="px-6 max-w-7xl mx-auto mb-40">
+<h2 class="reveal text-center font-headline text-3xl md:text-5xl font-bold mb-16 uppercase tracking-tighter">Tu Transformación en 4 Pasos</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/10 rounded-2xl overflow-hidden border border-outline-variant/10 shadow-2xl">
+<div class="p-16 bg-surface-container-low group hover:bg-surface-container transition-colors duration-700 reveal">
+<span class="text-5xl font-label font-bold text-primary/20 group-hover:text-primary/40 mb-10 block transition-colors">01</span>
+<h3 class="text-2xl font-bold mb-6 text-primary tracking-tight">Ingeniería de Producto</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">Diseñamos tu oferta high-ticket analizando el mercado gastronómico actual. Estructuramos tu conocimiento en un sistema escalable que no dependa de tu tiempo.</p>
+</div>
+<div class="p-16 bg-surface-container-low group hover:bg-surface-container transition-colors duration-700 reveal stagger-1">
+<span class="text-5xl font-label font-bold text-primary/20 group-hover:text-primary/40 mb-10 block transition-colors">02</span>
+<h3 class="text-2xl font-bold mb-6 text-primary tracking-tight">Infraestructura Digital</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">Construimos todo el ecosistema: desde la plataforma de alumnos hasta los embudos de venta automatizados de alta conversión. Tecnología invisible para ti.</p>
+</div>
+<div class="p-16 bg-surface-container-low group hover:bg-surface-container transition-colors duration-700 reveal stagger-2">
+<span class="text-5xl font-label font-bold text-primary/20 group-hover:text-primary/40 mb-10 block transition-colors">03</span>
+<h3 class="text-2xl font-bold mb-6 text-primary tracking-tight">Sistema de Tráfico</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">Activamos los motores de adquisición. No solo traemos gente, traemos a tus clientes ideales pre-cualificados y listos para invertir en tu maestría.</p>
+</div>
+<div class="p-16 bg-surface-container-low group hover:bg-surface-container transition-colors duration-700 reveal stagger-3">
+<span class="text-5xl font-label font-bold text-primary/20 group-hover:text-primary/40 mb-10 block transition-colors">04</span>
+<h3 class="text-2xl font-bold mb-6 text-primary tracking-tight">Escalado &amp; Profit</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">Optimizamos métricas y delegamos procesos operativos para que la academia funcione y crezca sin que tú tengas que estar presente 24/7 en la gestión.</p>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="px-6 max-w-7xl mx-auto mb-40">
+<h2 class="text-center font-headline text-4xl md:text-5xl font-bold mb-20 uppercase tracking-tighter reveal">Voces de la Élite</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="glass-card rounded-2xl p-10 flex flex-col gap-8 reveal stagger-1 shadow-2xl">
+<div class="aspect-video bg-surface-container-lowest rounded-xl overflow-hidden relative group">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 opacity-60" data-alt="Professional chef portrait in black uniform standing in front of an upscale restaurant background with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCyogi35ZdqGiFIR04JjVvqQnOVGP3khVcf5vXLtO9p9MVhkx62iwUJtzGGwSwkZHqgy9SB-DLJv9iZ9zp4YlTBA_OEVyrw4fqMw3p9BSWNDectaEWzCs0Rpg2N6DVT5h6KMrFiWZwT7ivb_kKJNpwoz75oDXjMbn1aSK-yx6J_04gAH-gWACkAoEheWuqYTsfZaoZEA7SdvMg5-41xazyomg1RFyFopnBfke7JATgMWDND8tHNQ8wW0to5ZxmgvvYS3PmKgdd7EL1"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-all">
+<span class="material-symbols-outlined text-6xl text-primary/50 group-hover:text-primary group-hover:scale-110 transition-all cursor-pointer">play_circle</span>
+</div>
+</div>
+<div>
+<h4 class="text-2xl font-bold text-primary mb-3">Chef Panbelis</h4>
+<p class="text-on-surface-variant text-lg italic leading-relaxed">"En menos de 45 días ya teníamos la plataforma llena. El sistema de Chef Escalable quitó todo el peso técnico de mis hombros y me permitió enfocarme en crear contenido de calidad."</p>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-10 flex flex-col gap-8 reveal stagger-2 shadow-2xl">
+<div class="aspect-video bg-surface-container-lowest rounded-xl overflow-hidden relative group">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 opacity-60" data-alt="Close-up of artisan baker hands working with flour on dark wood table with cinematic morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyoNGPP3l6NeyEyFQbxoYz8TXS4Ad6o8jkoMj_OIQ66WUJcW7gE1HyMtzfUNsMiBOr4y7t5rNSZrxM7EhD2MPuGJZMSZKNVRTfbjvvQ1vzK5882tpVPPH8_Mye64mvZWZkYZI8ejQa67QGicpERSdyoYMl_FY9r6ZHcdsc4PYnHyZJ4l8iG1WLonqVkM__EuQ9UkXBOx33OSOxlRkU3klon03GxjPPSQ45SOiMCEYi9U3-hTlaEdh3agR2POPYnHgQG3heQ9rxg83z"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-all">
+<span class="material-symbols-outlined text-6xl text-primary/50 group-hover:text-primary group-hover:scale-110 transition-all cursor-pointer">play_circle</span>
+</div>
+</div>
+<div>
+<h4 class="text-2xl font-bold text-primary mb-3">Chef Pancasero</h4>
+<p class="text-on-surface-variant text-lg italic leading-relaxed">"Pasar de vender cursos aislados a una academia automatizada cambió radicalmente mi negocio. Facturamos en 2 meses lo que antes nos tomaba un año entero de trabajo manual."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics Section -->
+<section class="py-32 bg-surface-container-low border-y border-outline-variant/10 mb-40">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-20">
+<div class="text-center reveal stagger-1">
+<div class="text-6xl md:text-7xl font-bold text-primary mb-4">2170+</div>
+<div class="text-xs font-label uppercase tracking-[0.3em] text-on-surface-variant font-black">Estudiantes Activos</div>
+</div>
+<div class="text-center reveal stagger-2">
+<div class="text-6xl md:text-7xl font-bold text-primary mb-4">16+</div>
+<div class="text-xs font-label uppercase tracking-[0.3em] text-on-surface-variant font-black">Academias Lanzadas</div>
+</div>
+<div class="text-center reveal stagger-3">
+<div class="text-6xl md:text-7xl font-bold text-primary mb-4">60</div>
+<div class="text-xs font-label uppercase tracking-[0.3em] text-on-surface-variant font-black">Días para Lanzamiento</div>
+</div>
+</div>
+</section>
+<!-- Deliverables & Investment -->
+<section class="px-6 max-w-7xl mx-auto mb-48 grid grid-cols-1 lg:grid-cols-12 gap-20">
+<div class="lg:col-span-7">
+<h2 class="text-4xl md:text-5xl font-headline font-bold mb-16 reveal">Lo que construimos por ti</h2>
+<ul class="space-y-10">
+<li class="flex gap-6 items-start reveal stagger-1">
+<span class="material-symbols-outlined text-secondary text-3xl mt-1">check_circle</span>
+<div>
+<span class="text-2xl font-bold block mb-3 text-on-surface">Automatizaciones en Instagram</span>
+<p class="text-on-surface-variant text-lg leading-relaxed">Convertimos cada comentario y DM en una oportunidad de venta calificada mediante flujos de IA que trabajan mientras descansas.</p>
+</div>
+</li>
+<li class="flex gap-6 items-start reveal stagger-2">
+<span class="material-symbols-outlined text-secondary text-3xl mt-1">check_circle</span>
+<div>
+<span class="text-2xl font-bold block mb-3 text-on-surface">Funnel de Ventas Ever-Green</span>
+<p class="text-on-surface-variant text-lg leading-relaxed">Sistema de adquisición constante funcionando 24/7. Tu academia se llena de forma predecible mes tras mes.</p>
+</div>
+</li>
+<li class="flex gap-6 items-start reveal stagger-3">
+<span class="material-symbols-outlined text-secondary text-3xl mt-1">check_circle</span>
+<div>
+<span class="text-2xl font-bold block mb-3 text-on-surface">Plataforma de Alumnos White Label</span>
+<p class="text-on-surface-variant text-lg leading-relaxed">Tu propia "Netflix de gastronomía" configurada profesionalmente con tu identidad visual única y experiencia de usuario premium.</p>
+</div>
+</li>
+<li class="flex gap-6 items-start reveal stagger-4">
+<span class="material-symbols-outlined text-secondary text-3xl mt-1">check_circle</span>
+<div>
+<span class="text-2xl font-bold block mb-3 text-on-surface">Copywriting de Alto Impacto</span>
+<p class="text-on-surface-variant text-lg leading-relaxed">Escribimos cada palabra persuasiva de tus anuncios, correos y páginas de venta para asegurar la máxima conversión posible.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="sticky top-32 glass-card p-12 rounded-2xl border border-primary/20 shadow-[0_0_80px_rgba(249,186,117,0.08)] reveal stagger-2">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="text-[10px] font-label uppercase tracking-[0.2em] text-primary mb-3">Inversión del Programa</h3>
+<div class="text-3xl font-bold tracking-tight">Estratégico Done-For-You</div>
+</div>
+<span class="bg-secondary/10 text-secondary px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-widest border border-secondary/20">Cupos Limitados</span>
+</div>
+<div class="space-y-6 mb-12">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="text-on-surface-variant text-lg">Implementación Total</span>
+<span class="text-on-surface font-bold">Incluida</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="text-on-surface-variant text-lg">Soporte Estratégico</span>
+<span class="text-on-surface font-bold">1:1 VIP</span>
+</div>
+<div class="flex justify-between items-center py-4">
+<span class="text-on-surface-variant text-lg">Tiempo de Entrega</span>
+<span class="text-on-surface font-bold">8 Semanas</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-6 rounded-md font-bold uppercase tracking-[0.2em] hover:bg-surface-tint hover:scale-[1.02] active:scale-95 transition-all group flex items-center justify-center gap-3 text-sm shadow-xl shadow-primary/20">
+                        Agendar llamada
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-[10px] text-center mt-6 text-on-surface-variant uppercase tracking-[0.15em] font-medium">Entrevista previa requerida para calificar al programa</p>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="relative py-48 px-6 overflow-hidden border-t border-outline-variant/10">
+<div class="absolute inset-0 golden-glow opacity-40 -z-10"></div>
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="reveal font-headline text-4xl md:text-6xl font-bold tracking-tight mb-8 text-on-surface leading-[1.1]">
+                ¿Estás listo para dejar de vender solo platos y empezar a vender tu conocimiento?
+            </h2>
+<p class="reveal stagger-1 text-2xl md:text-3xl text-on-surface-variant italic mb-16 font-medium opacity-90">
+                "La cocina es arte, la academia es libertad."
+            </p>
+<div class="reveal stagger-2 flex flex-col items-center gap-8">
+<button class="relative group bg-gradient-to-br from-primary to-primary-container text-on-primary px-16 py-8 rounded-md font-bold text-xl transition-all duration-500 hover:scale-105 hover:shadow-[0_0_60px_rgba(249,186,117,0.35)] active:scale-95 uppercase tracking-widest">
+<span class="relative z-10 flex items-center gap-4">
+                        Agenda tu sesión estratégica
+                        <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">calendar_month</span>
+</span>
+</button>
+<div class="flex items-center gap-3 text-[11px] font-label uppercase tracking-[0.3em] text-primary/80">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span>Sesión de diagnóstico gratuita incluida</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-neutral-950 border-t border-outline-variant/5">
+<div class="flex flex-col md:flex-row justify-between items-center py-16 px-12 max-w-7xl mx-auto gap-8">
+<div class="flex flex-col gap-4 items-center md:items-start">
+<span class="text-2xl font-bold tracking-[0.3em] text-[#f9ba75] uppercase">Chef Escalable</span>
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-600">© 2024 Chef Escalable. The Culinary Alchemist.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-10">
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-500 hover:text-[#f9ba75] transition-colors duration-300" href="#">Philosophy</a>
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-500 hover:text-[#f9ba75] transition-colors duration-300" href="#">Experience</a>
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-500 hover:text-[#f9ba75] transition-colors duration-300" href="#">Contact</a>
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-500 hover:text-[#f9ba75] transition-colors duration-300" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+    const revealCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    };
+
+    const revealObserver = new IntersectionObserver(revealCallback, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+    });
+</script>
+</body></html>
